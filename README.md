@@ -1,16 +1,31 @@
-# React + Vite
+# My Watchlist
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript movie watchlist app. Add movies, mark them watched or
+unwatched, rate them, search and filter the list, and browse detail pages
+for each title — including live data from the OMDB API.
 
-Currently, two official plugins are available:
+## Live URL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Add your deployed URL here once confirmed on both desktop and mobile]
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite
+- React Router v7 (library mode)
+- OMDB API
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Add movies via a controlled form (title, genre, watched status, notes)
+- Mark individual movies watched/unwatched, or all at once
+- 1–5 star rating per movie
+- Inline-editable movie titles
+- Sort by title or rating, ascending/descending
+- Live search by title, combined with a watched/unwatched filter
+- Movie detail pages with client-side routing
+- Data fetched live from the OMDB API on load
+
+## Local Setup
+
+1. Clone the repo and install dependencies:
