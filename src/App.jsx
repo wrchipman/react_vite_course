@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
@@ -11,6 +11,9 @@ function App() {
   const [error, setError] = useState(null);
   const [titleSortDirection, setTitleSortDirection] = useState("asc");
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
+
+  const sessionAddCountRef = useRef(0);
+  const topRef = useRef(null);
 
   useEffect(() => {
     let ignore = false;
@@ -39,8 +42,7 @@ function App() {
       } catch (err) {
         if (!ignore) {
           setError(
-            "We couldn't load your watchlist right now. Please try again later." +
-              err,
+            "We couldn't load your watchlist right now. Please try again later.",
           );
         }
       } finally {
@@ -66,6 +68,10 @@ function App() {
       notes: formData.notes,
       rating: 0,
     };
+    // Ref increments immediately, but doesn't cause its own re-render.
+    // It safely shows up on screen because setMovies below triggers a
+    // render right after, and that render simply reads current .current.
+    sessionAddCountRef.current += 1;
     setMovies([...movies, newMovie]);
   };
 
@@ -128,6 +134,11 @@ function App() {
     setRatingSortDirection(nextDirection);
   };
 
+  // Homework — Assignment 1: Scroll to Top
+  const handleScrollToTop = () => {
+    topRef.current.scrollIntoView({ behavior: "smooth" });
+  };
+
   if (isLoading) {
     return (
       <div className="app">
@@ -148,7 +159,11 @@ function App() {
 
   return (
     <div className="app">
+      <div ref={topRef} />
       <MovieHeader title="My Watchlist" count={movies.length} />
+      <p className="session-count">
+        You added {sessionAddCountRef.current} movies this session.
+      </p>
       <AddMovieForm onAddMovie={handleAddMovie} />
       <div className="bulk-actions">
         <button onClick={handleMarkAllWatched}>Mark All Watched</button>
@@ -170,6 +185,7 @@ function App() {
         onEditTitle={handleEditTitle}
         onRate={handleRateMovie}
       />
+      <button onClick={handleScrollToTop}>Scroll to Top</button>
     </div>
   );
 }

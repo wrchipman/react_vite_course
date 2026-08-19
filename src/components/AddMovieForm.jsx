@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const initialFormData = {
   title: "",
@@ -9,6 +9,12 @@ const initialFormData = {
 
 function AddMovieForm({ onAddMovie }) {
   const [formData, setFormData] = useState(initialFormData);
+  const titleInputRef = useRef(null);
+
+  // Mount-only — the input gets focus once, when the app first loads.
+  useEffect(() => {
+    titleInputRef.current.focus();
+  }, []);
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -20,7 +26,6 @@ function AddMovieForm({ onAddMovie }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log("New movie submitted:", formData);
     onAddMovie(formData);
     setFormData(initialFormData);
   };
@@ -34,6 +39,7 @@ function AddMovieForm({ onAddMovie }) {
           name="title"
           value={formData.title}
           onChange={handleChange}
+          ref={titleInputRef}
         />
       </label>
 
