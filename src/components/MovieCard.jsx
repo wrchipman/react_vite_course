@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import WatchedBadge from "./WatchedBadge.jsx";
 
 function MovieCard({ movie, onToggleWatched, onRemove, onEditTitle, onRate }) {
@@ -30,6 +31,7 @@ function MovieCard({ movie, onToggleWatched, onRemove, onEditTitle, onRate }) {
       ) : (
         <h2 onClick={handleTitleClick}>{movie.title}</h2>
       )}
+      <Link to={`/movie/${movie.id}`}>View Details</Link>
       <>
         <span>{movie.year}</span>
         <WatchedBadge watched={movie.watched} />

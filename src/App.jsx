@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import MovieHeader from "./components/MovieHeader.jsx";
-import MovieList from "./components/MovieList.jsx";
-import AddMovieForm from "./components/AddMovieForm.jsx";
+import { Routes, Route } from "react-router";
+import NavBar from "./components/NavBar.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import MovieDetailPage from "./pages/MovieDetailPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const DEFAULT_TITLES = ["Arrival", "Dune", "Parasite"];
 
@@ -14,8 +17,6 @@ function App() {
 
   const sessionAddCountRef = useRef(0);
   const [sessionCountDisplay, setSessionCountDisplay] = useState(0);
-
-  const topRef = useRef(null);
 
   useEffect(() => {
     let ignore = false;
@@ -137,57 +138,44 @@ function App() {
     setRatingSortDirection(nextDirection);
   };
 
-  const handleScrollToTop = () => {
-    topRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  if (isLoading) {
-    return (
-      <div className="app">
-        <h1>My Watchlist</h1>
-        <p>Loading movies...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="app">
-        <h1>My Watchlist</h1>
-        <p className="error-message">{error}</p>
-      </div>
-    );
-  }
-
   return (
     <div className="app">
-      <div ref={topRef} />
-      <MovieHeader title="My Watchlist" count={movies.length} />
-      <p className="session-count">
-        You added {sessionCountDisplay} movies this session.
-      </p>
-      <AddMovieForm onAddMovie={handleAddMovie} />
-      <div className="bulk-actions">
-        <button onClick={handleMarkAllWatched}>Mark All Watched</button>
-        <button onClick={handleMarkAllUnwatched}>Mark All Unwatched</button>
-      </div>
-      <div className="sort-actions">
-        <button onClick={handleSortByTitle}>
-          Sort by Title ({titleSortDirection === "asc" ? "A→Z" : "Z→A"})
-        </button>
-        <button onClick={handleSortByRating}>
-          Sort by Rating (
-          {ratingSortDirection === "asc" ? "Low→High" : "High→Low"})
-        </button>
-      </div>
-      <MovieList
-        movies={movies}
-        onToggleWatched={handleToggleWatched}
-        onRemove={handleRemove}
-        onEditTitle={handleEditTitle}
-        onRate={handleRateMovie}
-      />
-      <button onClick={handleScrollToTop}>Scroll to Top</button>
+      <NavBar />
+
+      {isLoading && <p>Loading movies...</p>}
+
+      {!isLoading && error && <p className="error-message">{error}</p>}
+
+      {!isLoading && !error && (
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                movies={movies}
+                sessionCountDisplay={sessionCountDisplay}
+                titleSortDirection={titleSortDirection}
+                ratingSortDirection={ratingSortDirection}
+                onAddMovie={handleAddMovie}
+                onToggleWatched={handleToggleWatched}
+                onMarkAllWatched={handleMarkAllWatched}
+                onMarkAllUnwatched={handleMarkAllUnwatched}
+                onEditTitle={handleEditTitle}
+                onRate={handleRateMovie}
+                onRemove={handleRemove}
+                onSortByTitle={handleSortByTitle}
+                onSortByRating={handleSortByRating}
+              />
+            }
+          />
+          <Route
+            path="/movie/:id"
+            element={<MovieDetailPage movies={movies} />}
+          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      )}
     </div>
   );
 }
