@@ -13,6 +13,8 @@ function App() {
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
 
   const sessionAddCountRef = useRef(0);
+  const [sessionCountDisplay, setSessionCountDisplay] = useState(0);
+
   const topRef = useRef(null);
 
   useEffect(() => {
@@ -41,6 +43,7 @@ function App() {
         }
       } catch (err) {
         if (!ignore) {
+          console.error("OMDB fetch failed:", err);
           setError(
             "We couldn't load your watchlist right now. Please try again later.",
           );
@@ -68,10 +71,10 @@ function App() {
       notes: formData.notes,
       rating: 0,
     };
-    // Ref increments immediately, but doesn't cause its own re-render.
-    // It safely shows up on screen because setMovies below triggers a
-    // render right after, and that render simply reads current .current.
+
     sessionAddCountRef.current += 1;
+    setSessionCountDisplay(sessionAddCountRef.current);
+
     setMovies([...movies, newMovie]);
   };
 
@@ -134,7 +137,6 @@ function App() {
     setRatingSortDirection(nextDirection);
   };
 
-  // Homework — Assignment 1: Scroll to Top
   const handleScrollToTop = () => {
     topRef.current.scrollIntoView({ behavior: "smooth" });
   };
@@ -162,7 +164,7 @@ function App() {
       <div ref={topRef} />
       <MovieHeader title="My Watchlist" count={movies.length} />
       <p className="session-count">
-        You added {sessionAddCountRef.current} movies this session.
+        You added {sessionCountDisplay} movies this session.
       </p>
       <AddMovieForm onAddMovie={handleAddMovie} />
       <div className="bulk-actions">
