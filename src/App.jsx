@@ -1,3 +1,4 @@
+import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
 
 const movies = [
@@ -9,7 +10,7 @@ const movies = [
 function App() {
   return (
     <div className="app">
-      <h1>My Watchlist</h1>
+      <MovieHeader title="My Watchlist" count={movies.length} />
       <MovieList movies={movies} />
     </div>
   );
