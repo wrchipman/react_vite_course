@@ -4,9 +4,9 @@ import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 
 const initialMovies = [
-  { id: 1, title: "Arrival", year: 2016, watched: true },
-  { id: 2, title: "Dune", year: 2021, watched: false },
-  { id: 3, title: "Parasite", year: 2019, watched: true },
+  { id: 1, title: "Arrival", year: 2016, watched: true, rating: 4 },
+  { id: 2, title: "Dune", year: 2021, watched: false, rating: 0 },
+  { id: 3, title: "Parasite", year: 2019, watched: true, rating: 5 },
 ];
 
 function App() {
@@ -23,8 +23,15 @@ function App() {
       genre: formData.genre,
       watched: formData.watched,
       notes: formData.notes,
+      rating: 0,
     };
     setMovies([...movies, newMovie]);
+  };
+
+  const handleRateMovie = (id, rating) => {
+    setMovies((prev) =>
+      prev.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
+    );
   };
   const handleEditTitle = (id, newTitle) => {
     setMovies((prev) =>
@@ -68,6 +75,7 @@ function App() {
         onToggleWatched={handleToggleWatched}
         onRemove={handleRemove}
         onEditTitle={handleEditTitle}
+        onRate={handleRateMovie}
       />
     </div>
   );
