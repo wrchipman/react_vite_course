@@ -2,7 +2,9 @@ import { useState } from "react";
 
 const initialFormData = {
   title: "",
+  genre: "Action",
   watched: false,
+  notes: "",
 };
 
 function AddMovieForm({ onAddMovie }) {
@@ -36,6 +38,17 @@ function AddMovieForm({ onAddMovie }) {
       </label>
 
       <label>
+        Genre
+        <select name="genre" value={formData.genre} onChange={handleChange}>
+          <option value="Action">Action</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Drama">Drama</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Horror">Horror</option>
+        </select>
+      </label>
+
+      <label>
         Watched
         <input
           type="checkbox"
@@ -43,6 +56,11 @@ function AddMovieForm({ onAddMovie }) {
           checked={formData.watched}
           onChange={handleChange}
         />
+      </label>
+
+      <label>
+        Notes
+        <textarea name="notes" value={formData.notes} onChange={handleChange} />
       </label>
 
       <button type="submit">Add Movie</button>
