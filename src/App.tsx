@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Routes, Route } from "react-router";
-import type { Movie, NewMovieFormData } from "./types.ts";
+import type { Movie, NewMovieFormData, WatchlistFilter } from "./types.ts";
 import NavBar from "./components/NavBar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import MovieDetailPage from "./pages/MovieDetailPage.jsx";
@@ -15,6 +15,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [titleSortDirection, setTitleSortDirection] = useState("asc");
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
+  const [filter, setFilter] = useState<WatchlistFilter>("all");
 
   const sessionAddCountRef = useRef(0);
   const [sessionCountDisplay, setSessionCountDisplay] = useState(0);
@@ -139,9 +140,28 @@ function App() {
     setRatingSortDirection(nextDirection);
   };
 
+  const handleFilterChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setFilter(event.target.value as WatchlistFilter);
+  };
+
   return (
     <div className="app">
       <NavBar />
+
+      {/* Homework — Assignment 1: WatchlistFilter demo. Not wired into
+          MovieList's rendering anywhere in this course — it exists purely
+          to prove the union type is enforced. Selecting an option updates
+          state correctly; it doesn't yet change what's displayed below. */}
+      <div className="filter-demo">
+        <label>
+          Filter (not yet applied to the list):
+          <select value={filter} onChange={handleFilterChange}>
+            <option value="all">All</option>
+            <option value="watched">Watched</option>
+            <option value="unwatched">Unwatched</option>
+          </select>
+        </label>
+      </div>
 
       {isLoading && <p>Loading movies...</p>}
 
