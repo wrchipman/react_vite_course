@@ -1,5 +1,6 @@
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
+import AddMovieForm from "./components/AddMovieForm.jsx";
 
 const movies = [
   { id: 1, title: "Arrival", year: 2016, watched: true },
@@ -16,9 +17,15 @@ function App() {
     console.log(`Remove requested: ${title}`);
   };
 
+  const handleAddMovie = (newMovie) => {
+    console.log("handleAddMovie received:", newMovie);
+    // Not added to state yet — full useState coverage starts in Lesson 12.
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
+      <AddMovieForm onAddMovie={handleAddMovie} />
       <MovieList
         movies={movies}
         onMarkWatched={handleMarkWatched}
