@@ -1,7 +1,8 @@
 {
-  "name": "react-vite-course",
+  "name": "movie-watchlist",
   "private": true,
   "version": "0.0.0",
+  "description": "Project manifest — declares dependencies, scripts, and metadata for the Movie Watchlist app.",
   "type": "module",
   "scripts": {
     "dev": "vite",

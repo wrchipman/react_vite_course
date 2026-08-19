@@ -1,3 +1,4 @@
+// Root component — currently the bare Watchlist app shell.
 function App() {
   return (
     <div className="app">
