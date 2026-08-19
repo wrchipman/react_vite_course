@@ -11,10 +11,8 @@ const initialMovies = [
 
 function App() {
   const [movies, setMovies] = useState(initialMovies);
-
-  const handleRemove = (title) => {
-    console.log(`Remove requested: ${title}`);
-  };
+  const [titleSortDirection, setTitleSortDirection] = useState("asc");
+  const [ratingSortDirection, setRatingSortDirection] = useState("asc");
 
   const handleAddMovie = (formData) => {
     const newMovie = {
@@ -63,6 +61,32 @@ function App() {
     );
   };
 
+  // Remove now actually modifies state — filter, matched by id (not title,
+  // which was only ever a console-log stand-in since Lesson 10).
+  const handleRemove = (id) => {
+    setMovies((prev) => prev.filter((movie) => movie.id !== id));
+  };
+
+  const handleSortByTitle = () => {
+    const nextDirection = titleSortDirection === "asc" ? "desc" : "asc";
+    const sorted = [...movies].sort((a, b) =>
+      nextDirection === "asc"
+        ? a.title.localeCompare(b.title)
+        : b.title.localeCompare(a.title),
+    );
+    setMovies(sorted);
+    setTitleSortDirection(nextDirection);
+  };
+
+  const handleSortByRating = () => {
+    const nextDirection = ratingSortDirection === "asc" ? "desc" : "asc";
+    const sorted = [...movies].sort((a, b) =>
+      nextDirection === "asc" ? a.rating - b.rating : b.rating - a.rating,
+    );
+    setMovies(sorted);
+    setRatingSortDirection(nextDirection);
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
@@ -70,6 +94,15 @@ function App() {
       <div className="bulk-actions">
         <button onClick={handleMarkAllWatched}>Mark All Watched</button>
         <button onClick={handleMarkAllUnwatched}>Mark All Unwatched</button>
+      </div>
+      <div className="sort-actions">
+        <button onClick={handleSortByTitle}>
+          Sort by Title ({titleSortDirection === "asc" ? "A→Z" : "Z→A"})
+        </button>
+        <button onClick={handleSortByRating}>
+          Sort by Rating (
+          {ratingSortDirection === "asc" ? "Low→High" : "High→Low"})
+        </button>
       </div>
       <MovieList
         movies={movies}
