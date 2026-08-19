@@ -1,7 +1,24 @@
 import { useRef } from "react";
-import MovieHeader from "../components/MovieHeader.jsx";
-import MovieList from "../components/MovieList.jsx";
-import AddMovieForm from "../components/AddMovieForm.jsx";
+import MovieHeader from "../components/MovieHeader.tsx";
+import MovieList from "../components/MovieList.tsx";
+import AddMovieForm from "../components/AddMovieForm.tsx";
+import type { Movie, NewMovieFormData } from "../types.ts";
+
+interface HomePageProps {
+  movies: Movie[];
+  sessionCountDisplay: number;
+  titleSortDirection: string;
+  ratingSortDirection: string;
+  onAddMovie: (formData: NewMovieFormData) => void;
+  onToggleWatched: (id: string | number) => void;
+  onMarkAllWatched: () => void;
+  onMarkAllUnwatched: () => void;
+  onEditTitle: (id: string | number, newTitle: string) => void;
+  onRate: (id: string | number, rating: number) => void;
+  onRemove: (id: string | number) => void;
+  onSortByTitle: () => void;
+  onSortByRating: () => void;
+}
 
 function HomePage({
   movies,
@@ -17,11 +34,11 @@ function HomePage({
   onRemove,
   onSortByTitle,
   onSortByRating,
-}) {
-  const topRef = useRef(null);
+}: HomePageProps) {
+  const topRef = useRef<HTMLDivElement>(null);
 
   const handleScrollToTop = () => {
-    topRef.current.scrollIntoView({ behavior: "smooth" });
+    topRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

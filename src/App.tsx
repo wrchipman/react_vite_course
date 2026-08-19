@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { Routes, Route } from "react-router";
 import type { Movie, NewMovieFormData, WatchlistFilter } from "./types.ts";
-import NavBar from "./components/NavBar.jsx";
-import HomePage from "./pages/HomePage.jsx";
-import MovieDetailPage from "./pages/MovieDetailPage.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import NotFoundPage from "./pages/NotFoundPage.jsx";
+import NavBar from "./components/NavBar.tsx";
+import HomePage from "./pages/HomePage.tsx";
+import MovieDetailPage from "./pages/MovieDetailPage.tsx";
+import AboutPage from "./pages/AboutPage.tsx";
+import NotFoundPage from "./pages/NotFoundPage.tsx";
 
 const DEFAULT_TITLES = ["Arrival", "Dune", "Parasite"];
 
@@ -148,10 +148,6 @@ function App() {
     <div className="app">
       <NavBar />
 
-      {/* Homework — Assignment 1: WatchlistFilter demo. Not wired into
-          MovieList's rendering anywhere in this course — it exists purely
-          to prove the union type is enforced. Selecting an option updates
-          state correctly; it doesn't yet change what's displayed below. */}
       <div className="filter-demo">
         <label>
           Filter (not yet applied to the list):

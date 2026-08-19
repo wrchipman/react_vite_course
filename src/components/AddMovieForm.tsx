@@ -1,30 +1,41 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import type { NewMovieFormData } from "../types.ts";
 
-const initialFormData = {
+interface AddMovieFormProps {
+  onAddMovie: (formData: NewMovieFormData) => void;
+}
+
+const initialFormData: NewMovieFormData = {
   title: "",
   genre: "Action",
   watched: false,
   notes: "",
 };
 
-function AddMovieForm({ onAddMovie }) {
+function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
+  // Initial value is a typed object, so useState infers the state's type
+  // automatically — no explicit useState<NewMovieFormData> generic needed
+  // yet. Explicit generics are Lesson 22's formal topic.
   const [formData, setFormData] = useState(initialFormData);
-  const titleInputRef = useRef(null);
 
-  // Mount-only — the input gets focus once, when the app first loads.
-  useEffect(() => {
-    titleInputRef.current.focus();
-  }, []);
-
-  const handleChange = (event) => {
-    const { name, value, type, checked } = event.target;
+  const handleChange = (
+    event: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
+  ) => {
+    // Cast once to HTMLInputElement so .checked is available — select and
+    // textarea elements don't have a "checked" property, but since this
+    // branch only runs when type === "checkbox" (which only input elements
+    // can be), the cast is safe in practice.
+    const target = event.target as HTMLInputElement;
+    const { name, value, type, checked } = target;
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onAddMovie(formData);
     setFormData(initialFormData);
@@ -39,7 +50,6 @@ function AddMovieForm({ onAddMovie }) {
           name="title"
           value={formData.title}
           onChange={handleChange}
-          ref={titleInputRef}
         />
       </label>
 

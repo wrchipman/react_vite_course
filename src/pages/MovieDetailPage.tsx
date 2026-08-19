@@ -1,14 +1,14 @@
 import { useParams, useNavigate, Link } from "react-router";
+import type { Movie } from "../types.ts";
 
-function MovieDetailPage({ movies }) {
+interface MovieDetailPageProps {
+  movies: Movie[];
+}
+
+function MovieDetailPage({ movies }: MovieDetailPageProps) {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // useParams() always returns a string. Movie ids here are mixed types —
-  // OMDB-fetched movies use a string imdbID, form-added movies use a
-  // numeric Date.now() id — so we convert the movie's id to a string for
-  // comparison rather than converting id to a number, which would fail to
-  // match any OMDB movie.
   const movie = movies.find((m) => String(m.id) === id);
 
   if (!movie) {

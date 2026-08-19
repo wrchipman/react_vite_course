@@ -1,8 +1,30 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import WatchedBadge from "./WatchedBadge.jsx";
+import type { Movie } from "../types.ts";
+import WatchedBadge from "./WatchedBadge.tsx";
 
-function MovieCard({ movie, onToggleWatched, onRemove, onEditTitle, onRate }) {
+interface MovieCardProps {
+  movie: Movie;
+  onToggleWatched: (id: string | number) => void;
+  onRemove: (id: string | number) => void;
+  onEditTitle: (id: string | number, newTitle: string) => void;
+  onRate: (id: string | number, rating: number) => void;
+  // Homework — Assignment 1: separate teaching prop, deliberately distinct
+  // from onEditTitle above. onEditTitle is the app's real, fully-wired
+  // inline-edit feature (built in Lesson 15). onEdit is never called by
+  // anything in this codebase — it exists purely to demonstrate an
+  // optional callback prop with a default no-op value at destructuring.
+  onEdit?: (id: string, newTitle: string) => void;
+}
+
+function MovieCard({
+  movie,
+  onToggleWatched,
+  onRemove,
+  onEditTitle,
+  onRate,
+  onEdit = () => {},
+}: MovieCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(movie.title);
 
@@ -15,6 +37,10 @@ function MovieCard({ movie, onToggleWatched, onRemove, onEditTitle, onRate }) {
     setIsEditing(false);
     if (draftTitle.trim() !== "" && draftTitle !== movie.title) {
       onEditTitle(movie.id, draftTitle);
+      // Demonstrates onEdit is wired and callable — has no visible effect,
+      // since nothing in App reads from it. onEditTitle above is what
+      // actually updates state.
+      onEdit(String(movie.id), draftTitle);
     }
   };
 
