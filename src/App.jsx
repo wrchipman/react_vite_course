@@ -31,8 +31,8 @@ function App() {
     const targetMovie = movies.find((movie) => movie.id === id);
     console.log("Before update — watched:", targetMovie.watched);
 
-    setMovies(
-      movies.map((movie) =>
+    setMovies((prev) =>
+      prev.map((movie) =>
         movie.id === id ? { ...movie, watched: !movie.watched } : movie,
       ),
     );
@@ -40,10 +40,17 @@ function App() {
     console.log("After update — watched:", targetMovie.watched);
   };
 
+  const handleMarkAllWatched = () => {
+    setMovies((prev) => prev.map((movie) => ({ ...movie, watched: true })));
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
       <AddMovieForm onAddMovie={handleAddMovie} />
+      <div className="bulk-actions">
+        <button onClick={handleMarkAllWatched}>Mark All Watched</button>
+      </div>
       <MovieList
         movies={movies}
         onToggleWatched={handleToggleWatched}
