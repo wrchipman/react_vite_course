@@ -8,6 +8,7 @@ const DEFAULT_TITLES = ["Arrival", "Dune", "Parasite"];
 function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [titleSortDirection, setTitleSortDirection] = useState("asc");
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
 
@@ -15,25 +16,37 @@ function App() {
     let ignore = false;
 
     const fetchDefaultMovies = async () => {
-      const responses = await Promise.all(
-        DEFAULT_TITLES.map((title) =>
-          fetch(
-            `https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&t=${encodeURIComponent(title)}`,
-          ).then((res) => res.json()),
-        ),
-      );
+      try {
+        const responses = await Promise.all(
+          DEFAULT_TITLES.map((title) =>
+            fetch(
+              `https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&t=${encodeURIComponent(title)}`,
+            ).then((res) => res.json()),
+          ),
+        );
 
-      if (!ignore) {
-        const fetchedMovies = responses.map((data) => ({
-          id: data.imdbID,
-          title: data.Title,
-          year: data.Year,
-          poster: data.Poster,
-          watched: false,
-          rating: 0,
-        }));
-        setMovies(fetchedMovies);
-        setIsLoading(false);
+        if (!ignore) {
+          const fetchedMovies = responses.map((data) => ({
+            id: data.imdbID,
+            title: data.Title,
+            year: data.Year,
+            poster: data.Poster,
+            watched: false,
+            rating: 0,
+          }));
+          setMovies(fetchedMovies);
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(
+            "We couldn't load your watchlist right now. Please try again later." +
+              err,
+          );
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     };
 
@@ -120,6 +133,15 @@ function App() {
       <div className="app">
         <h1>My Watchlist</h1>
         <p>Loading movies...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="app">
+        <h1>My Watchlist</h1>
+        <p className="error-message">{error}</p>
       </div>
     );
   }
