@@ -7,14 +7,19 @@ export default function Counter() {
   const decrement = () => setCount(count - 1);
   const reset = () => setCount(0);
 
-  // Lesson 13 — Assignment 4: Triple Increment
-  // All three calls read `count` from this render's snapshot — none of
-  // them see each other's queued update, so all three compute the same
-  // "count + 1" result. React applies that one distinct value once.
   const tripleIncrement = () => {
     setCount(count + 1);
     setCount(count + 1);
     setCount(count + 1);
+  };
+
+  // Lesson 14 — Assignment 3: Add 3
+  // Functional form this time — each call receives the true pending value
+  // from the previous queued call, so these three genuinely chain: +1, +1, +1.
+  const addThree = () => {
+    setCount((prev) => prev + 1);
+    setCount((prev) => prev + 1);
+    setCount((prev) => prev + 1);
   };
 
   return (
@@ -24,6 +29,7 @@ export default function Counter() {
       <button onClick={decrement}>Decrement</button>
       <button onClick={reset}>Reset</button>
       <button onClick={tripleIncrement}>Triple Increment</button>
+      <button onClick={addThree}>Add 3</button>
     </div>
   );
 }

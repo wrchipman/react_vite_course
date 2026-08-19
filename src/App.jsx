@@ -44,12 +44,17 @@ function App() {
     setMovies((prev) => prev.map((movie) => ({ ...movie, watched: true })));
   };
 
+  const handleMarkAllUnwatched = () => {
+    setMovies((prev) => prev.map((movie) => ({ ...movie, watched: false })));
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
       <AddMovieForm onAddMovie={handleAddMovie} />
       <div className="bulk-actions">
         <button onClick={handleMarkAllWatched}>Mark All Watched</button>
+        <button onClick={handleMarkAllUnwatched}>Mark All Unwatched</button>
       </div>
       <MovieList
         movies={movies}
