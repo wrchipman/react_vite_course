@@ -1,13 +1,13 @@
 import MovieCard from "./MovieCard.jsx";
 
-function MovieList({ movies, onMarkWatched, onRemove }) {
+function MovieList({ movies, onToggleWatched, onRemove }) {
   return (
     <ul className="movie-list">
       {movies.map((movie) => (
         <MovieCard
           key={movie.id}
           movie={movie}
-          onMarkWatched={onMarkWatched}
+          onToggleWatched={onToggleWatched}
           onRemove={onRemove}
         />
       ))}

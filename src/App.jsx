@@ -12,10 +12,6 @@ const initialMovies = [
 function App() {
   const [movies, setMovies] = useState(initialMovies);
 
-  const handleMarkWatched = (title) => {
-    console.log(`Marked watched: ${title}`);
-  };
-
   const handleRemove = (title) => {
     console.log(`Remove requested: ${title}`);
   };
@@ -31,13 +27,26 @@ function App() {
     setMovies([...movies, newMovie]);
   };
 
+  const handleToggleWatched = (id) => {
+    const targetMovie = movies.find((movie) => movie.id === id);
+    console.log("Before update — watched:", targetMovie.watched);
+
+    setMovies(
+      movies.map((movie) =>
+        movie.id === id ? { ...movie, watched: !movie.watched } : movie,
+      ),
+    );
+
+    console.log("After update — watched:", targetMovie.watched);
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
       <AddMovieForm onAddMovie={handleAddMovie} />
       <MovieList
         movies={movies}
-        onMarkWatched={handleMarkWatched}
+        onToggleWatched={handleToggleWatched}
         onRemove={handleRemove}
       />
     </div>
