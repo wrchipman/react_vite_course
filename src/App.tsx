@@ -31,9 +31,6 @@ function App() {
             const res = await fetch(
               `https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&t=${encodeURIComponent(title)}`,
             );
-            // res.json() resolves to `any` by default. Typing it as
-            // `unknown` here, then narrowing with the type guard below,
-            // is what actually removes that any rather than just hiding it.
             const data: unknown = await res.json();
             if (!isOmdbApiResponse(data)) {
               throw new Error(`Unexpected response shape for "${title}"`);
@@ -157,17 +154,6 @@ function App() {
     <div className="app">
       <NavBar />
 
-      <div className="filter-demo">
-        <label>
-          Filter (not yet applied to the list):
-          <select value={filter} onChange={handleFilterChange}>
-            <option value="all">All</option>
-            <option value="watched">Watched</option>
-            <option value="unwatched">Unwatched</option>
-          </select>
-        </label>
-      </div>
-
       {isLoading && <p>Loading movies...</p>}
 
       {!isLoading && error && <p className="error-message">{error}</p>}
@@ -182,6 +168,8 @@ function App() {
                 sessionCountDisplay={sessionCountDisplay}
                 titleSortDirection={titleSortDirection}
                 ratingSortDirection={ratingSortDirection}
+                filter={filter}
+                onFilterChange={handleFilterChange}
                 onAddMovie={handleAddMovie}
                 onToggleWatched={handleToggleWatched}
                 onMarkAllWatched={handleMarkAllWatched}
