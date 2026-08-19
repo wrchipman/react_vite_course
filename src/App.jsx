@@ -1,14 +1,17 @@
+import { useState } from "react";
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 
-const movies = [
+const initialMovies = [
   { id: 1, title: "Arrival", year: 2016, watched: true },
   { id: 2, title: "Dune", year: 2021, watched: false },
   { id: 3, title: "Parasite", year: 2019, watched: true },
 ];
 
 function App() {
+  const [movies, setMovies] = useState(initialMovies);
+
   const handleMarkWatched = (title) => {
     console.log(`Marked watched: ${title}`);
   };
@@ -17,9 +20,15 @@ function App() {
     console.log(`Remove requested: ${title}`);
   };
 
-  const handleAddMovie = (newMovie) => {
-    console.log("handleAddMovie received:", newMovie);
-    // Not added to state yet — full useState coverage starts in Lesson 12.
+  const handleAddMovie = (formData) => {
+    const newMovie = {
+      id: Date.now(),
+      title: formData.title,
+      genre: formData.genre,
+      watched: formData.watched,
+      notes: formData.notes,
+    };
+    setMovies([...movies, newMovie]);
   };
 
   return (
