@@ -26,6 +26,13 @@ function App() {
     };
     setMovies([...movies, newMovie]);
   };
+  const handleEditTitle = (id, newTitle) => {
+    setMovies((prev) =>
+      prev.map((movie) =>
+        movie.id === id ? { ...movie, title: newTitle } : movie,
+      ),
+    );
+  };
 
   const handleToggleWatched = (id) => {
     const targetMovie = movies.find((movie) => movie.id === id);
@@ -60,6 +67,7 @@ function App() {
         movies={movies}
         onToggleWatched={handleToggleWatched}
         onRemove={handleRemove}
+        onEditTitle={handleEditTitle}
       />
     </div>
   );
