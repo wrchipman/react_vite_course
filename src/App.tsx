@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Routes, Route } from "react-router";
+import type { Movie, NewMovieFormData } from "./types.ts";
 import NavBar from "./components/NavBar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import MovieDetailPage from "./pages/MovieDetailPage.jsx";
@@ -9,9 +10,9 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 const DEFAULT_TITLES = ["Arrival", "Dune", "Parasite"];
 
 function App() {
-  const [movies, setMovies] = useState([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [titleSortDirection, setTitleSortDirection] = useState("asc");
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
 
@@ -32,7 +33,7 @@ function App() {
         );
 
         if (!ignore) {
-          const fetchedMovies = responses.map((data) => ({
+          const fetchedMovies: Movie[] = responses.map((data) => ({
             id: data.imdbID,
             title: data.Title,
             year: data.Year,
@@ -63,8 +64,8 @@ function App() {
     };
   }, []);
 
-  const handleAddMovie = (formData) => {
-    const newMovie = {
+  const handleAddMovie = (formData: NewMovieFormData) => {
+    const newMovie: Movie = {
       id: Date.now(),
       title: formData.title,
       genre: formData.genre,
@@ -79,9 +80,9 @@ function App() {
     setMovies([...movies, newMovie]);
   };
 
-  const handleToggleWatched = (id) => {
+  const handleToggleWatched = (id: string | number) => {
     const targetMovie = movies.find((movie) => movie.id === id);
-    console.log("Before update — watched:", targetMovie.watched);
+    console.log("Before update — watched:", targetMovie?.watched);
 
     setMovies((prev) =>
       prev.map((movie) =>
@@ -89,7 +90,7 @@ function App() {
       ),
     );
 
-    console.log("After update — watched:", targetMovie.watched);
+    console.log("After update — watched:", targetMovie?.watched);
   };
 
   const handleMarkAllWatched = () => {
@@ -100,7 +101,7 @@ function App() {
     setMovies((prev) => prev.map((movie) => ({ ...movie, watched: false })));
   };
 
-  const handleEditTitle = (id, newTitle) => {
+  const handleEditTitle = (id: string | number, newTitle: string) => {
     setMovies((prev) =>
       prev.map((movie) =>
         movie.id === id ? { ...movie, title: newTitle } : movie,
@@ -108,13 +109,13 @@ function App() {
     );
   };
 
-  const handleRateMovie = (id, rating) => {
+  const handleRateMovie = (id: string | number, rating: number) => {
     setMovies((prev) =>
       prev.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
     );
   };
 
-  const handleRemove = (id) => {
+  const handleRemove = (id: string | number) => {
     setMovies((prev) => prev.filter((movie) => movie.id !== id));
   };
 
