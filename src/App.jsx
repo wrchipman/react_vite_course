@@ -1,18 +1,48 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 
-const initialMovies = [
-  { id: 1, title: "Arrival", year: 2016, watched: true, rating: 4 },
-  { id: 2, title: "Dune", year: 2021, watched: false, rating: 0 },
-  { id: 3, title: "Parasite", year: 2019, watched: true, rating: 5 },
-];
+const DEFAULT_TITLES = ["Arrival", "Dune", "Parasite"];
 
 function App() {
-  const [movies, setMovies] = useState(initialMovies);
+  const [movies, setMovies] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [titleSortDirection, setTitleSortDirection] = useState("asc");
   const [ratingSortDirection, setRatingSortDirection] = useState("asc");
+
+  useEffect(() => {
+    let ignore = false;
+
+    const fetchDefaultMovies = async () => {
+      const responses = await Promise.all(
+        DEFAULT_TITLES.map((title) =>
+          fetch(
+            `https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&t=${encodeURIComponent(title)}`,
+          ).then((res) => res.json()),
+        ),
+      );
+
+      if (!ignore) {
+        const fetchedMovies = responses.map((data) => ({
+          id: data.imdbID,
+          title: data.Title,
+          year: data.Year,
+          poster: data.Poster,
+          watched: false,
+          rating: 0,
+        }));
+        setMovies(fetchedMovies);
+        setIsLoading(false);
+      }
+    };
+
+    fetchDefaultMovies();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const handleAddMovie = (formData) => {
     const newMovie = {
@@ -61,8 +91,6 @@ function App() {
     );
   };
 
-  // Remove now actually modifies state — filter, matched by id (not title,
-  // which was only ever a console-log stand-in since Lesson 10).
   const handleRemove = (id) => {
     setMovies((prev) => prev.filter((movie) => movie.id !== id));
   };
@@ -86,6 +114,15 @@ function App() {
     setMovies(sorted);
     setRatingSortDirection(nextDirection);
   };
+
+  if (isLoading) {
+    return (
+      <div className="app">
+        <h1>My Watchlist</h1>
+        <p>Loading movies...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
