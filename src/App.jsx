@@ -28,19 +28,6 @@ function App() {
     setMovies([...movies, newMovie]);
   };
 
-  const handleRateMovie = (id, rating) => {
-    setMovies((prev) =>
-      prev.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
-    );
-  };
-  const handleEditTitle = (id, newTitle) => {
-    setMovies((prev) =>
-      prev.map((movie) =>
-        movie.id === id ? { ...movie, title: newTitle } : movie,
-      ),
-    );
-  };
-
   const handleToggleWatched = (id) => {
     const targetMovie = movies.find((movie) => movie.id === id);
     console.log("Before update — watched:", targetMovie.watched);
@@ -60,6 +47,20 @@ function App() {
 
   const handleMarkAllUnwatched = () => {
     setMovies((prev) => prev.map((movie) => ({ ...movie, watched: false })));
+  };
+
+  const handleEditTitle = (id, newTitle) => {
+    setMovies((prev) =>
+      prev.map((movie) =>
+        movie.id === id ? { ...movie, title: newTitle } : movie,
+      ),
+    );
+  };
+
+  const handleRateMovie = (id, rating) => {
+    setMovies((prev) =>
+      prev.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
+    );
   };
 
   return (

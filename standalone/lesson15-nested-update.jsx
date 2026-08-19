@@ -15,10 +15,6 @@ export default function NestedUpdateDemo() {
   const [profile, setProfile] = useState(initialProfile);
 
   const updateCity = (newCity) => {
-    // Spread at both levels: outer spread preserves name and the address
-    // object reference conceptually, inner spread preserves street while
-    // overriding only city. A single-level spread here would silently
-    // replace the entire address object, wiping out street.
     setProfile((prev) => ({
       ...prev,
       address: {

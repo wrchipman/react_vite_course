@@ -1,6 +1,6 @@
 import MovieCard from "./MovieCard.jsx";
 
-function MovieList({ movies, onToggleWatched, onRemove, onEditTitle }) {
+function MovieList({ movies, onToggleWatched, onRemove, onEditTitle, onRate }) {
   return (
     <ul className="movie-list">
       {movies.map((movie) => (
@@ -10,6 +10,7 @@ function MovieList({ movies, onToggleWatched, onRemove, onEditTitle }) {
           onToggleWatched={onToggleWatched}
           onRemove={onRemove}
           onEditTitle={onEditTitle}
+          onRate={onRate}
         />
       ))}
     </ul>
