@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Routes, Route } from "react-router";
 import type { Movie, NewMovieFormData, WatchlistFilter } from "./types.ts";
+import { isOmdbApiResponse } from "./types.ts";
 import NavBar from "./components/NavBar.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import MovieDetailPage from "./pages/MovieDetailPage.tsx";
@@ -26,11 +27,19 @@ function App() {
     const fetchDefaultMovies = async () => {
       try {
         const responses = await Promise.all(
-          DEFAULT_TITLES.map((title) =>
-            fetch(
+          DEFAULT_TITLES.map(async (title) => {
+            const res = await fetch(
               `https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&t=${encodeURIComponent(title)}`,
-            ).then((res) => res.json()),
-          ),
+            );
+            // res.json() resolves to `any` by default. Typing it as
+            // `unknown` here, then narrowing with the type guard below,
+            // is what actually removes that any rather than just hiding it.
+            const data: unknown = await res.json();
+            if (!isOmdbApiResponse(data)) {
+              throw new Error(`Unexpected response shape for "${title}"`);
+            }
+            return data;
+          }),
         );
 
         if (!ignore) {

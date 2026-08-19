@@ -9,11 +9,6 @@ interface MovieCardProps {
   onRemove: (id: string | number) => void;
   onEditTitle: (id: string | number, newTitle: string) => void;
   onRate: (id: string | number, rating: number) => void;
-  // Homework — Assignment 1: separate teaching prop, deliberately distinct
-  // from onEditTitle above. onEditTitle is the app's real, fully-wired
-  // inline-edit feature (built in Lesson 15). onEdit is never called by
-  // anything in this codebase — it exists purely to demonstrate an
-  // optional callback prop with a default no-op value at destructuring.
   onEdit?: (id: string, newTitle: string) => void;
 }
 
@@ -33,13 +28,14 @@ function MovieCard({
     setIsEditing(true);
   };
 
+  const handleDraftChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setDraftTitle(event.target.value);
+  };
+
   const handleBlur = () => {
     setIsEditing(false);
     if (draftTitle.trim() !== "" && draftTitle !== movie.title) {
       onEditTitle(movie.id, draftTitle);
-      // Demonstrates onEdit is wired and callable — has no visible effect,
-      // since nothing in App reads from it. onEditTitle above is what
-      // actually updates state.
       onEdit(String(movie.id), draftTitle);
     }
   };
@@ -50,7 +46,7 @@ function MovieCard({
         <input
           type="text"
           value={draftTitle}
-          onChange={(event) => setDraftTitle(event.target.value)}
+          onChange={handleDraftChange}
           onBlur={handleBlur}
           autoFocus
         />
