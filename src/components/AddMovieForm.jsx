@@ -1,32 +1,36 @@
 import { useState } from "react";
 
+const emptyForm = {
+  title: "",
+  year: "",
+  genre: "Drama",
+  notes: "",
+  watched: false,
+};
+
 function AddMovieForm({ onAddMovie }) {
-  const [title, setTitle] = useState("");
-  const [year, setYear] = useState("");
-  const [genre, setGenre] = useState("Drama");
-  const [notes, setNotes] = useState("");
-  const [watched, setWatched] = useState(false);
+  const [formData, setFormData] = useState(emptyForm);
   const [error, setError] = useState("");
+
+  const handleChange = (e) => {
+    const { name, type, value, checked } = e.target;
+    setFormData({ ...formData, [name]: type === "checkbox" ? checked : value });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleanTitle = title.trim();
-    if (cleanTitle === "" || year.trim() === "") {
+    const cleanTitle = formData.title.trim();
+    if (cleanTitle === "" || formData.year.trim() === "") {
       setError("Title and year are required.");
       return;
     }
     onAddMovie({
+      ...formData,
       title: cleanTitle,
-      year: Number(year),
-      genre,
-      notes: notes.trim(),
-      watched,
+      year: Number(formData.year),
+      notes: formData.notes.trim(),
     });
-    setTitle("");
-    setYear("");
-    setGenre("Drama");
-    setNotes("");
-    setWatched(false);
+    setFormData(emptyForm);
     setError("");
   };
 
@@ -34,19 +38,20 @@ function AddMovieForm({ onAddMovie }) {
     <form onSubmit={handleSubmit}>
       <label>
         Title
-        <input value={title} onChange={(e) => setTitle(e.target.value)} />
+        <input name="title" value={formData.title} onChange={handleChange} />
       </label>
       <label>
         Year
         <input
           type="number"
-          value={year}
-          onChange={(e) => setYear(e.target.value)}
+          name="year"
+          value={formData.year}
+          onChange={handleChange}
         />
       </label>
       <label>
         Genre
-        <select value={genre} onChange={(e) => setGenre(e.target.value)}>
+        <select name="genre" value={formData.genre} onChange={handleChange}>
           <option value="Drama">Drama</option>
           <option value="Sci-Fi">Sci-Fi</option>
           <option value="Comedy">Comedy</option>
@@ -55,13 +60,14 @@ function AddMovieForm({ onAddMovie }) {
       </label>
       <label>
         Notes
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <textarea name="notes" value={formData.notes} onChange={handleChange} />
       </label>
       <label>
         <input
           type="checkbox"
-          checked={watched}
-          onChange={(e) => setWatched(e.target.checked)}
+          name="watched"
+          checked={formData.watched}
+          onChange={handleChange}
         />
         Watched
       </label>
