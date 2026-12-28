@@ -1,6 +1,7 @@
 import { useState } from "react";
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
+import AddMovieForm from "./components/AddMovieForm.jsx";
 
 const initialMovies = [
   { id: 1, title: "Arrival", year: 2016, watched: true },
@@ -33,6 +34,7 @@ function App() {
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
+      <AddMovieForm />
       <button onClick={handleAddSample}>Add sample movie</button>
       <MovieList
         movies={movies}
