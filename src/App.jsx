@@ -20,22 +20,15 @@ function App() {
     console.log(`Remove requested: ${title}`);
   };
 
-  // Temporary: replaced by the add-movie form.
-  const handleAddSample = () => {
-    const sample = {
-      id: Date.now(),
-      title: "Inception",
-      year: 2010,
-      watched: false,
-    };
-    setMovies([...movies, sample]);
+  const handleAddMovie = (formData) => {
+    const newMovie = { ...formData, id: Date.now() };
+    setMovies([...movies, newMovie]);
   };
 
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
-      <AddMovieForm />
-      <button onClick={handleAddSample}>Add sample movie</button>
+      <AddMovieForm onAddMovie={handleAddMovie} />
       <MovieList
         movies={movies}
         onMarkWatched={handleMarkWatched}

@@ -1,14 +1,37 @@
 import { useState } from "react";
 
-function AddMovieForm() {
+function AddMovieForm({ onAddMovie }) {
   const [title, setTitle] = useState("");
   const [year, setYear] = useState("");
   const [genre, setGenre] = useState("Drama");
   const [notes, setNotes] = useState("");
   const [watched, setWatched] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const cleanTitle = title.trim();
+    if (cleanTitle === "" || year.trim() === "") {
+      setError("Title and year are required.");
+      return;
+    }
+    onAddMovie({
+      title: cleanTitle,
+      year: Number(year),
+      genre,
+      notes: notes.trim(),
+      watched,
+    });
+    setTitle("");
+    setYear("");
+    setGenre("Drama");
+    setNotes("");
+    setWatched(false);
+    setError("");
+  };
 
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <label>
         Title
         <input value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -42,11 +65,8 @@ function AddMovieForm() {
         />
         Watched
       </label>
-      <p>
-        Preview: {title} ({year}) - {genre} -{" "}
-        {watched ? "Watched" : "Unwatched"}
-      </p>
-      {notes && <p>{notes}</p>}
+      <button type="submit">Add movie</button>
+      {error && <p>{error}</p>}
     </form>
   );
 }
