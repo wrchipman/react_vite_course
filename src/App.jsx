@@ -2,6 +2,7 @@ import { useState } from "react";
 import MovieHeader from "./components/MovieHeader.jsx";
 import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
+import MovieControls from "./components/MovieControls.jsx";
 
 const initialMovies = [
   { id: 1, title: "Arrival", year: 2016, watched: true, rating: 0 },
@@ -9,8 +10,26 @@ const initialMovies = [
   { id: 3, title: "Parasite", year: 2019, watched: true, rating: 0 },
 ];
 
+const comparers = {
+  title: (a, b) => a.title.localeCompare(b.title),
+  "rating-high": (a, b) => b.rating - a.rating,
+  "rating-low": (a, b) => a.rating - b.rating,
+};
+
 function App() {
   const [movies, setMovies] = useState(initialMovies);
+  const [filter, setFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("added");
+
+  const visibleMovies = movies.filter((movie) => {
+    if (filter === "watched") return movie.watched;
+    if (filter === "unwatched") return !movie.watched;
+    return true;
+  });
+
+  if (sortBy !== "added") {
+    visibleMovies.sort(comparers[sortBy]);
+  }
 
   const handleToggleWatched = (id) => {
     setMovies(
@@ -45,8 +64,15 @@ function App() {
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
       <AddMovieForm onAddMovie={handleAddMovie} />
+      <MovieControls
+        filter={filter}
+        onFilterChange={setFilter}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+      />
+      {visibleMovies.length === 0 && <p>No movies to show.</p>}
       <MovieList
-        movies={movies}
+        movies={visibleMovies}
         onToggleWatched={handleToggleWatched}
         onRename={handleRenameMovie}
         onRate={handleRateMovie}
