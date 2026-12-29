@@ -51,7 +51,7 @@ function MovieCard({ movie, onToggleWatched, onRename, onRate, onRemove }) {
       <button onClick={() => onToggleWatched(movie.id)}>
         {movie.watched ? "Mark Unwatched" : "Mark Watched"}
       </button>
-      <button onClick={() => onRemove(movie.title)}>Remove</button>
+      <button onClick={() => onRemove(movie.id)}>Remove</button>
     </li>
   );
 }

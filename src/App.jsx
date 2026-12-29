@@ -32,8 +32,8 @@ function App() {
     );
   };
 
-  const handleRemove = (title) => {
-    console.log(`Remove requested: ${title}`);
+  const handleRemoveMovie = (id) => {
+    setMovies(movies.filter((movie) => movie.id !== id));
   };
 
   const handleAddMovie = (formData) => {
@@ -50,7 +50,7 @@ function App() {
         onToggleWatched={handleToggleWatched}
         onRename={handleRenameMovie}
         onRate={handleRateMovie}
-        onRemove={handleRemove}
+        onRemove={handleRemoveMovie}
       />
     </div>
   );
