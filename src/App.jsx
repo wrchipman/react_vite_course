@@ -33,37 +33,39 @@ function App() {
   }
 
   const handleToggleWatched = (id) => {
-    setMovies(
-      movies.map((movie) =>
+    setMovies((list) =>
+      list.map((movie) =>
         movie.id === id ? { ...movie, watched: !movie.watched } : movie,
       ),
     );
   };
 
   const handleRenameMovie = (id, title) => {
-    setMovies(
-      movies.map((movie) => (movie.id === id ? { ...movie, title } : movie)),
+    setMovies((list) =>
+      list.map((movie) => (movie.id === id ? { ...movie, title } : movie)),
     );
   };
 
   const handleRateMovie = (id, rating) => {
-    setMovies(
-      movies.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
+    setMovies((list) =>
+      list.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
     );
   };
 
+  const handleMarkAll = (watched) => {
+    setMovies((list) => list.map((movie) => ({ ...movie, watched })));
+  };
+
   const handleRemoveMovie = (id) => {
-    setMovies(movies.filter((movie) => movie.id !== id));
+    setMovies((list) => list.filter((movie) => movie.id !== id));
   };
 
   const handleAddMovie = (formData) => {
     const newMovie = { ...formData, id: Date.now(), rating: 0 };
-    const nextMovies = [...movies, newMovie];
-    setMovies(nextMovies);
+    const nextCount = movies.length + 1;
+    setMovies((list) => [...list, newMovie]);
     setTimeout(() => {
-      setMessage(
-        `Added ${newMovie.title}. That made ${nextMovies.length} movies.`,
-      );
+      setMessage(`Added ${newMovie.title}. That made ${nextCount} movies.`);
     }, 1500);
   };
 
@@ -77,6 +79,7 @@ function App() {
         onFilterChange={setFilter}
         sortBy={sortBy}
         onSortChange={setSortBy}
+        onMarkAll={handleMarkAll}
       />
       {visibleMovies.length === 0 && <p>No movies to show.</p>}
       <MovieList

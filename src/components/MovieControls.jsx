@@ -1,4 +1,10 @@
-function MovieControls({ filter, onFilterChange, sortBy, onSortChange }) {
+function MovieControls({
+  filter,
+  onFilterChange,
+  sortBy,
+  onSortChange,
+  onMarkAll,
+}) {
   return (
     <div>
       <label>
@@ -18,6 +24,8 @@ function MovieControls({ filter, onFilterChange, sortBy, onSortChange }) {
           <option value="rating-low">Rating, low to high</option>
         </select>
       </label>
+      <button onClick={() => onMarkAll(true)}>Mark all watched</button>
+      <button onClick={() => onMarkAll(false)}>Mark all unwatched</button>
     </div>
   );
 }
