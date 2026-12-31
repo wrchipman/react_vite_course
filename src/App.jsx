@@ -20,6 +20,7 @@ function App() {
   const [movies, setMovies] = useState(initialMovies);
   const [filter, setFilter] = useState("all");
   const [sortBy, setSortBy] = useState("added");
+  const [message, setMessage] = useState("");
 
   const visibleMovies = movies.filter((movie) => {
     if (filter === "watched") return movie.watched;
@@ -57,13 +58,20 @@ function App() {
 
   const handleAddMovie = (formData) => {
     const newMovie = { ...formData, id: Date.now(), rating: 0 };
-    setMovies([...movies, newMovie]);
+    const nextMovies = [...movies, newMovie];
+    setMovies(nextMovies);
+    setTimeout(() => {
+      setMessage(
+        `Added ${newMovie.title}. That made ${nextMovies.length} movies.`,
+      );
+    }, 1500);
   };
 
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
       <AddMovieForm onAddMovie={handleAddMovie} />
+      {message && <p>{message}</p>}
       <MovieControls
         filter={filter}
         onFilterChange={setFilter}
