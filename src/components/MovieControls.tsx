@@ -6,6 +6,8 @@ interface MovieControlsProps {
   sortBy: SortOption;
   onSortChange: (sortBy: SortOption) => void;
   onMarkAll: (watched: boolean) => void;
+  search: string;
+  onSearchChange: (search: string) => void;
 }
 
 function MovieControls({
@@ -14,9 +16,22 @@ function MovieControls({
   sortBy,
   onSortChange,
   onMarkAll,
+  search,
+  onSearchChange,
 }: MovieControlsProps) {
   return (
     <div>
+      <label>
+        Search titles
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
+      </label>
+      {search !== "" && (
+        <button onClick={() => onSearchChange("")}>Clear search</button>
+      )}
       <label>
         Show
         <select

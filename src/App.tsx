@@ -31,9 +31,13 @@ function App() {
   const [filter, setFilter] = useState<WatchlistFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("added");
   const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
   const topRef = useRef<HTMLHeadingElement>(null);
 
+  const searchText = search.trim().toLowerCase();
+
   const visibleMovies = movies.filter((movie) => {
+    if (!movie.title.toLowerCase().includes(searchText)) return false;
     if (filter === "watched") return movie.watched;
     if (filter === "unwatched") return !movie.watched;
     return true;
@@ -123,12 +127,16 @@ function App() {
         sortBy={sortBy}
         onSortChange={setSortBy}
         onMarkAll={handleMarkAll}
+        search={search}
+        onSearchChange={setSearch}
       />
       {loadStatus === "loading" && <p>Loading movies...</p>}
       {loadStatus === "failed" && <p>Could not load the starting movies.</p>}
-      {loadStatus === "ready" && visibleMovies.length === 0 && (
-        <p>No movies to show.</p>
-      )}
+      {loadStatus === "ready" && movies.length === 0 && <p>No movies yet.</p>}
+      {movies.length > 0 && visibleMovies.length === 0 && <p>No movies match.</p>}
+      <p>
+        Showing {visibleMovies.length} of {movies.length}
+      </p>
       <MovieList
         movies={visibleMovies}
         onToggleWatched={handleToggleWatched}
