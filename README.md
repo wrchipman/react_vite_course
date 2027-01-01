@@ -1,16 +1,34 @@
-# React + Vite
+# My Watchlist
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie watchlist built with React and TypeScript. Add movies, mark them watched,
+rate and rename them, search and sort the list, and open a page for each title.
+The starting movies come from the OMDB API.
 
-Currently, two official plugins are available:
+Live site: add your Vercel address here.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Built with
 
-## React Compiler
+React, TypeScript, Vite, React Router and the OMDB API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the ESLint configuration
+1. Install Node 24.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and put your OMDB key in it.
+4. Run `npm run dev`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Check a production build
+
+    npm run build
+    npm run preview
+
+## A note on the API key
+
+Vite writes `VITE_OMDB_API_KEY` into the JavaScript it sends to the browser, so
+anyone who visits the deployed site can read it. Use a free key that you are
+prepared to replace. Keeping a key private needs a server that calls OMDB for
+the app.
+
+## Limits
+
+Changes to the list are kept in memory and are lost on refresh.
