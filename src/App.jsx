@@ -8,10 +8,14 @@ const movies = [
 ];
 
 function App() {
+  const handleMarkWatched = (title) => {
+    console.log(`Marked watched: ${title}`);
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
-      <MovieList movies={movies} />
+      <MovieList movies={movies} onMarkWatched={handleMarkWatched} />
     </div>
   );
 }
