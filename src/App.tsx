@@ -6,6 +6,7 @@ import AddMovieForm from "./components/AddMovieForm";
 import MovieControls from "./components/MovieControls";
 import Layout from "./components/Layout";
 import AboutPage from "./pages/AboutPage";
+import MovieDetailPage from "./pages/MovieDetailPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { fetchMovie } from "./omdb";
 import type {
@@ -148,6 +149,16 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={homePage} />
+          <Route
+            path="movie/:id"
+            element={
+              <MovieDetailPage
+                movies={movies}
+                loadStatus={loadStatus}
+                onRemove={handleRemoveMovie}
+              />
+            }
+          />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

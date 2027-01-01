@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import WatchedBadge from "./WatchedBadge";
 import type { Movie } from "../types";
 
@@ -48,7 +49,9 @@ function MovieCard({
         </>
       ) : (
         <>
-          <h2>{movie.title}</h2>
+          <h2>
+            <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
+          </h2>
           <button onClick={startEdit}>Edit</button>
         </>
       )}
