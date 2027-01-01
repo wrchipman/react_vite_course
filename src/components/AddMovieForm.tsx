@@ -1,6 +1,20 @@
 import { useState } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
+import type { NewMovie } from "../types";
 
-const emptyForm = {
+interface MovieForm {
+  title: string;
+  year: string;
+  genre: string;
+  notes: string;
+  watched: boolean;
+}
+
+interface AddMovieFormProps {
+  onAddMovie: (movie: NewMovie) => void;
+}
+
+const emptyForm: MovieForm = {
   title: "",
   year: "",
   genre: "Drama",
@@ -8,16 +22,22 @@ const emptyForm = {
   watched: false,
 };
 
-function AddMovieForm({ onAddMovie }) {
+function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
   const [formData, setFormData] = useState(emptyForm);
   const [error, setError] = useState("");
 
-  const handleChange = (e) => {
-    const { name, type, value, checked } = e.target;
-    setFormData({ ...formData, [name]: type === "checkbox" ? checked : value });
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => {
+    const field = e.target;
+    const value =
+      field instanceof HTMLInputElement && field.type === "checkbox"
+        ? field.checked
+        : field.value;
+    setFormData({ ...formData, [field.name]: value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const cleanTitle = formData.title.trim();
     if (cleanTitle === "" || formData.year.trim() === "") {
