@@ -18,4 +18,6 @@ export interface NewMovie {
 
 export type WatchlistFilter = "all" | "watched" | "unwatched";
 
+export type LoadStatus = "loading" | "ready" | "failed";
+
 export type SortOption = "added" | "title" | "rating-high" | "rating-low";

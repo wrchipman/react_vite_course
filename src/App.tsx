@@ -3,13 +3,16 @@ import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
 import MovieControls from "./components/MovieControls";
-import type { Movie, NewMovie, SortOption, WatchlistFilter } from "./types";
+import { fetchMovie } from "./omdb";
+import type {
+  LoadStatus,
+  Movie,
+  NewMovie,
+  SortOption,
+  WatchlistFilter,
+} from "./types";
 
-const initialMovies: Movie[] = [
-  { id: 1, title: "Arrival", year: 2016, watched: true, rating: 0 },
-  { id: 2, title: "Dune", year: 2021, watched: false, rating: 0 },
-  { id: 3, title: "Parasite", year: 2019, watched: true, rating: 0 },
-];
+const starterTitles = ["Arrival", "Dune", "Parasite"];
 
 const comparers = {
   title: (a: Movie, b: Movie) => a.title.localeCompare(b.title),
@@ -18,7 +21,8 @@ const comparers = {
 };
 
 function App() {
-  const [movies, setMovies] = useState<Movie[]>(initialMovies);
+  const [movies, setMovies] = useState<Movie[]>([]);
+  const [loadStatus, setLoadStatus] = useState<LoadStatus>("loading");
   const [filter, setFilter] = useState<WatchlistFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("added");
   const [message, setMessage] = useState("");
@@ -44,6 +48,26 @@ function App() {
     const id = setTimeout(() => setMessage(""), 4000);
     return () => clearTimeout(id);
   }, [message]);
+
+  useEffect(() => {
+    let ignore = false;
+
+    Promise.all(starterTitles.map(fetchMovie))
+      .then((loaded) => {
+        if (ignore) return;
+        setMovies((added) => [...loaded, ...added]);
+        setLoadStatus("ready");
+      })
+      .catch((error: unknown) => {
+        if (ignore) return;
+        console.error(error);
+        setLoadStatus("failed");
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const handleToggleWatched = (id: number) => {
     setMovies((list) =>
@@ -94,7 +118,11 @@ function App() {
         onSortChange={setSortBy}
         onMarkAll={handleMarkAll}
       />
-      {visibleMovies.length === 0 && <p>No movies to show.</p>}
+      {loadStatus === "loading" && <p>Loading movies...</p>}
+      {loadStatus === "failed" && <p>Could not load the starting movies.</p>}
+      {loadStatus === "ready" && visibleMovies.length === 0 && (
+        <p>No movies to show.</p>
+      )}
       <MovieList
         movies={visibleMovies}
         onToggleWatched={handleToggleWatched}
