@@ -1,0 +1,3 @@
+- Module scope: names at the top of a file that only that file can see.
+- Named export: a name a file shares, which others ask for exactly.
+- Relative path: directions to a file that start from the file doing the import.

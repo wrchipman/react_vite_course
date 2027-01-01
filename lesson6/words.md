@@ -1,0 +1,3 @@
+- Default export: the one main thing a file offers, imported without braces.
+- Barrel file: an index file that only passes other files' exports along.
+- CommonJS: the older Node system that uses require and module.exports.
