@@ -35,8 +35,6 @@ function MovieCard({
 
   const handleHover = () => {
     console.log("hovered");
-    // Stretch goal: console.log(movie.title) instead, wrapped the same
-    // way onClick is above, since an argument needs to be passed through.
   };
 
   return (
