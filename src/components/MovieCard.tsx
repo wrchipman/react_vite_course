@@ -1,76 +1,71 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import type { Movie } from "../types.ts";
-import WatchedBadge from "./WatchedBadge.tsx";
+import WatchedBadge from "./WatchedBadge";
+import type { Movie } from "../types";
 
 interface MovieCardProps {
   movie: Movie;
-  onToggleWatched: (id: string | number) => void;
-  onRemove: (id: string | number) => void;
-  onEditTitle: (id: string | number, newTitle: string) => void;
-  onRate: (id: string | number, rating: number) => void;
-  onEdit?: (id: string, newTitle: string) => void;
+  onToggleWatched: (id: number) => void;
+  onRename: (id: number, title: string) => void;
+  onRate: (id: number, rating: number) => void;
+  onRemove: (id: number) => void;
 }
 
 function MovieCard({
   movie,
   onToggleWatched,
-  onRemove,
-  onEditTitle,
+  onRename,
   onRate,
-  onEdit = () => {},
+  onRemove,
 }: MovieCardProps) {
-  const [isEditing, setIsEditing] = useState(false);
-  const [draftTitle, setDraftTitle] = useState(movie.title);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(movie.title);
 
-  const handleTitleClick = () => {
-    setDraftTitle(movie.title);
-    setIsEditing(true);
+  const startEdit = () => {
+    setDraft(movie.title);
+    setEditing(true);
   };
 
-  const handleDraftChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setDraftTitle(event.target.value);
+  const saveEdit = () => {
+    const cleanTitle = draft.trim();
+    if (cleanTitle === "") return;
+    onRename(movie.id, cleanTitle);
+    setEditing(false);
   };
 
-  const handleBlur = () => {
-    setIsEditing(false);
-    if (draftTitle.trim() !== "" && draftTitle !== movie.title) {
-      onEditTitle(movie.id, draftTitle);
-      onEdit(String(movie.id), draftTitle);
-    }
+  const handleHover = () => {
+    console.log("hovered");
+    // Stretch goal: console.log(movie.title) instead, wrapped the same
+    // way onClick is above, since an argument needs to be passed through.
   };
 
   return (
-    <li className="movie-card">
-      {isEditing ? (
-        <input
-          type="text"
-          value={draftTitle}
-          onChange={handleDraftChange}
-          onBlur={handleBlur}
-          autoFocus
-        />
+    <li className="movie-card" onMouseEnter={handleHover}>
+      {editing ? (
+        <>
+          <input value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <button onClick={saveEdit}>Save</button>
+          <button onClick={() => setEditing(false)}>Cancel</button>
+        </>
       ) : (
-        <h2 onClick={handleTitleClick}>{movie.title}</h2>
+        <>
+          <h2>
+            <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
+          </h2>
+          <button onClick={startEdit}>Edit</button>
+        </>
       )}
-      <Link to={`/movie/${movie.id}`}>View Details</Link>
       <>
         <span>{movie.year}</span>
         <WatchedBadge watched={movie.watched} />
       </>
-
-      <div className="star-rating">
+      <div>
         {[1, 2, 3, 4, 5].map((star) => (
-          <span
-            key={star}
-            onClick={() => onRate(movie.id, star)}
-            style={{ cursor: "pointer" }}
-          >
+          <button key={star} onClick={() => onRate(movie.id, star)}>
             {star <= movie.rating ? "★" : "☆"}
-          </span>
+          </button>
         ))}
       </div>
-
       <button onClick={() => onToggleWatched(movie.id)}>
         {movie.watched ? "Mark Unwatched" : "Mark Watched"}
       </button>

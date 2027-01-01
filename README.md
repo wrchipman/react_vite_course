@@ -1,31 +1,34 @@
 # My Watchlist
 
-A React + TypeScript movie watchlist app. Add movies, mark them watched or
-unwatched, rate them, search and filter the list, and browse detail pages
-for each title — including live data from the OMDB API.
+A movie watchlist built with React and TypeScript. Add movies, mark them watched,
+rate and rename them, search and sort the list, and open a page for each title.
+The starting movies come from the OMDB API.
 
-## Live URL
+Live site: add your Vercel address here.
 
-[Add your deployed URL here once confirmed on both desktop and mobile]
+## Built with
 
-## Tech Stack
+React, TypeScript, Vite, React Router and the OMDB API.
 
-- React 19 + TypeScript
-- Vite
-- React Router v7 (library mode)
-- OMDB API
+## Run it locally
 
-## Features
+1. Install Node 24.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and put your OMDB key in it.
+4. Run `npm run dev`.
 
-- Add movies via a controlled form (title, genre, watched status, notes)
-- Mark individual movies watched/unwatched, or all at once
-- 1–5 star rating per movie
-- Inline-editable movie titles
-- Sort by title or rating, ascending/descending
-- Live search by title, combined with a watched/unwatched filter
-- Movie detail pages with client-side routing
-- Data fetched live from the OMDB API on load
+## Check a production build
 
-## Local Setup
+    npm run build
+    npm run preview
 
-1. Clone the repo and install dependencies:
+## A note on the API key
+
+Vite writes `VITE_OMDB_API_KEY` into the JavaScript it sends to the browser, so
+anyone who visits the deployed site can read it. Use a free key that you are
+prepared to replace. Keeping a key private needs a server that calls OMDB for
+the app.
+
+## Limits
+
+Changes to the list are kept in memory and are lost on refresh.

@@ -1,20 +1,20 @@
-import MovieCard from "./MovieCard.tsx";
-import type { Movie } from "../types.ts";
+import MovieCard from "./MovieCard";
+import type { Movie } from "../types";
 
 interface MovieListProps {
   movies: Movie[];
-  onToggleWatched: (id: string | number) => void;
-  onRemove: (id: string | number) => void;
-  onEditTitle: (id: string | number, newTitle: string) => void;
-  onRate: (id: string | number, rating: number) => void;
+  onToggleWatched: (id: number) => void;
+  onRename: (id: number, title: string) => void;
+  onRate: (id: number, rating: number) => void;
+  onRemove: (id: number) => void;
 }
 
 function MovieList({
   movies,
   onToggleWatched,
-  onRemove,
-  onEditTitle,
+  onRename,
   onRate,
+  onRemove,
 }: MovieListProps) {
   return (
     <ul className="movie-list">
@@ -23,9 +23,9 @@ function MovieList({
           key={movie.id}
           movie={movie}
           onToggleWatched={onToggleWatched}
-          onRemove={onRemove}
-          onEditTitle={onEditTitle}
+          onRename={onRename}
           onRate={onRate}
+          onRemove={onRemove}
         />
       ))}
     </ul>

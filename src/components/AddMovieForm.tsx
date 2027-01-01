@@ -1,44 +1,63 @@
-import { useState } from "react";
-import type { NewMovieFormData } from "../types.ts";
+import { useEffect, useRef, useState } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
+import type { NewMovie } from "../types";
 
-interface AddMovieFormProps {
-  onAddMovie: (formData: NewMovieFormData) => void;
+interface MovieForm {
+  title: string;
+  year: string;
+  genre: string;
+  notes: string;
+  watched: boolean;
 }
 
-const initialFormData: NewMovieFormData = {
+interface AddMovieFormProps {
+  onAddMovie: (movie: NewMovie) => void;
+}
+
+const emptyForm: MovieForm = {
   title: "",
-  genre: "Action",
-  watched: false,
+  year: "",
+  genre: "Drama",
   notes: "",
+  watched: false,
 };
 
 function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
-  // Initial value is a typed object, so useState infers the state's type
-  // automatically — no explicit useState<NewMovieFormData> generic needed
-  // yet. Explicit generics are Lesson 22's formal topic.
-  const [formData, setFormData] = useState(initialFormData);
+  const [formData, setFormData] = useState(emptyForm);
+  const [error, setError] = useState("");
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
 
   const handleChange = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >,
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
-    // Cast once to HTMLInputElement so .checked is available — select and
-    // textarea elements don't have a "checked" property, but since this
-    // branch only runs when type === "checkbox" (which only input elements
-    // can be), the cast is safe in practice.
-    const target = event.target as HTMLInputElement;
-    const { name, value, type, checked } = target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    const field = e.target;
+    const value =
+      field instanceof HTMLInputElement && field.type === "checkbox"
+        ? field.checked
+        : field.value;
+    setFormData({ ...formData, [field.name]: value });
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    onAddMovie(formData);
-    setFormData(initialFormData);
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    titleRef.current?.focus();
+    const cleanTitle = formData.title.trim();
+    if (cleanTitle === "" || formData.year.trim() === "") {
+      setError("Title and year are required.");
+      return;
+    }
+    onAddMovie({
+      ...formData,
+      title: cleanTitle,
+      year: Number(formData.year),
+      notes: formData.notes.trim(),
+    });
+    setFormData(emptyForm);
+    setError("");
   };
 
   return (
@@ -46,40 +65,45 @@ function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
       <label>
         Title
         <input
-          type="text"
+          ref={titleRef}
           name="title"
           value={formData.title}
           onChange={handleChange}
         />
       </label>
-
+      <label>
+        Year
+        <input
+          type="number"
+          name="year"
+          value={formData.year}
+          onChange={handleChange}
+        />
+      </label>
       <label>
         Genre
         <select name="genre" value={formData.genre} onChange={handleChange}>
-          <option value="Action">Action</option>
-          <option value="Comedy">Comedy</option>
           <option value="Drama">Drama</option>
           <option value="Sci-Fi">Sci-Fi</option>
-          <option value="Horror">Horror</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Other">Other</option>
         </select>
       </label>
-
       <label>
-        Watched
+        Notes
+        <textarea name="notes" value={formData.notes} onChange={handleChange} />
+      </label>
+      <label>
         <input
           type="checkbox"
           name="watched"
           checked={formData.watched}
           onChange={handleChange}
         />
+        Watched
       </label>
-
-      <label>
-        Notes
-        <textarea name="notes" value={formData.notes} onChange={handleChange} />
-      </label>
-
-      <button type="submit">Add Movie</button>
+      <button type="submit">Add movie</button>
+      {error && <p>{error}</p>}
     </form>
   );
 }
