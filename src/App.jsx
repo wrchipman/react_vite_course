@@ -1,3 +1,6 @@
+import MovieHeader from "./components/MovieHeader.jsx";
+import MovieList from "./components/MovieList.jsx";
+
 const movies = [
   { id: 1, title: "Arrival", year: 2016, watched: true },
   { id: 2, title: "Dune", year: 2021, watched: false },
@@ -7,22 +10,8 @@ const movies = [
 function App() {
   return (
     <div className="app">
-      <h1>My Watchlist</h1>
-      <ul className="movie-list">
-        {movies.map((movie) => (
-          <li key={movie.id} className="movie-card">
-            <h2>{movie.title}</h2>
-            <>
-              <span>{movie.year}</span>
-              <span
-                className={movie.watched ? "badge-watched" : "badge-unwatched"}
-              >
-                {movie.watched ? "Watched" : "Unwatched"}
-              </span>
-            </>
-          </li>
-        ))}
-      </ul>
+      <MovieHeader title="My Watchlist" count={movies.length} />
+      <MovieList movies={movies} />
     </div>
   );
 }
