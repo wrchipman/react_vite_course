@@ -17,3 +17,5 @@ export interface NewMovie {
 }
 
 export type WatchlistFilter = "all" | "watched" | "unwatched";
+
+export type SortOption = "added" | "title" | "rating-high" | "rating-low";

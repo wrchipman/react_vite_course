@@ -1,8 +1,8 @@
 import { useState } from "react";
 import MovieHeader from "./components/MovieHeader";
-import MovieList from "./components/MovieList.jsx";
+import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm.jsx";
-import MovieControls from "./components/MovieControls.jsx";
+import MovieControls from "./components/MovieControls";
 
 const initialMovies = [
   { id: 1, title: "Arrival", year: 2016, watched: true, rating: 0 },
