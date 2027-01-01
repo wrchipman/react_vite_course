@@ -12,10 +12,18 @@ function App() {
     console.log(`Marked watched: ${title}`);
   };
 
+  const handleRemove = (title) => {
+    console.log(`Remove requested: ${title}`);
+  };
+
   return (
     <div className="app">
       <MovieHeader title="My Watchlist" count={movies.length} />
-      <MovieList movies={movies} onMarkWatched={handleMarkWatched} />
+      <MovieList
+        movies={movies}
+        onMarkWatched={handleMarkWatched}
+        onRemove={handleRemove}
+      />
     </div>
   );
 }
