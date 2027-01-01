@@ -1,4 +1,4 @@
-import MovieCard from "./MovieCard.jsx";
+import MovieCard from "./MovieCard";
 
 function MovieList({ movies, onToggleWatched, onRename, onRate, onRemove }) {
   return (

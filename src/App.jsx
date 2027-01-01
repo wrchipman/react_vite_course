@@ -1,5 +1,5 @@
 import { useState } from "react";
-import MovieHeader from "./components/MovieHeader.jsx";
+import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 import MovieControls from "./components/MovieControls.jsx";

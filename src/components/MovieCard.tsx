@@ -1,7 +1,22 @@
 import { useState } from "react";
-import WatchedBadge from "./WatchedBadge.jsx";
+import WatchedBadge from "./WatchedBadge";
+import type { Movie } from "../types";
 
-function MovieCard({ movie, onToggleWatched, onRename, onRate, onRemove }) {
+interface MovieCardProps {
+  movie: Movie;
+  onToggleWatched: (id: number) => void;
+  onRename: (id: number, title: string) => void;
+  onRate: (id: number, rating: number) => void;
+  onRemove: (id: number) => void;
+}
+
+function MovieCard({
+  movie,
+  onToggleWatched,
+  onRename,
+  onRate,
+  onRemove,
+}: MovieCardProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(movie.title);
 
