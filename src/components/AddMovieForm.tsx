@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, SubmitEvent } from "react";
 import type { NewMovie } from "../types";
 
@@ -25,6 +25,11 @@ const emptyForm: MovieForm = {
 function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
   const [formData, setFormData] = useState(emptyForm);
   const [error, setError] = useState("");
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -39,6 +44,7 @@ function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    titleRef.current?.focus();
     const cleanTitle = formData.title.trim();
     if (cleanTitle === "" || formData.year.trim() === "") {
       setError("Title and year are required.");
@@ -58,7 +64,12 @@ function AddMovieForm({ onAddMovie }: AddMovieFormProps) {
     <form onSubmit={handleSubmit}>
       <label>
         Title
-        <input name="title" value={formData.title} onChange={handleChange} />
+        <input
+          ref={titleRef}
+          name="title"
+          value={formData.title}
+          onChange={handleChange}
+        />
       </label>
       <label>
         Year

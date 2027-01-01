@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
@@ -26,6 +26,7 @@ function App() {
   const [filter, setFilter] = useState<WatchlistFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("added");
   const [message, setMessage] = useState("");
+  const topRef = useRef<HTMLHeadingElement>(null);
 
   const visibleMovies = movies.filter((movie) => {
     if (filter === "watched") return movie.watched;
@@ -108,7 +109,7 @@ function App() {
 
   return (
     <div className="app">
-      <MovieHeader title="My Watchlist" count={movies.length} />
+      <MovieHeader title="My Watchlist" count={movies.length} ref={topRef} />
       <AddMovieForm onAddMovie={handleAddMovie} />
       {message && <p>{message}</p>}
       <MovieControls
@@ -130,6 +131,11 @@ function App() {
         onRate={handleRateMovie}
         onRemove={handleRemoveMovie}
       />
+      <button
+        onClick={() => topRef.current?.scrollIntoView({ behavior: "smooth" })}
+      >
+        Back to top
+      </button>
     </div>
   );
 }
