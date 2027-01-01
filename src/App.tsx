@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
@@ -32,6 +32,18 @@ function App() {
   if (sortBy !== "added") {
     visibleMovies.sort(comparers[sortBy]);
   }
+
+  const unwatchedCount = movies.filter((movie) => !movie.watched).length;
+
+  useEffect(() => {
+    document.title = `My Watchlist (${unwatchedCount} unwatched)`;
+  }, [unwatchedCount]);
+
+  useEffect(() => {
+    if (message === "") return;
+    const id = setTimeout(() => setMessage(""), 4000);
+    return () => clearTimeout(id);
+  }, [message]);
 
   const handleToggleWatched = (id: number) => {
     setMovies((list) =>
