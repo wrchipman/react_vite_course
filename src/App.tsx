@@ -3,23 +3,24 @@ import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
 import MovieControls from "./components/MovieControls";
+import type { Movie, NewMovie, SortOption, WatchlistFilter } from "./types";
 
-const initialMovies = [
+const initialMovies: Movie[] = [
   { id: 1, title: "Arrival", year: 2016, watched: true, rating: 0 },
   { id: 2, title: "Dune", year: 2021, watched: false, rating: 0 },
   { id: 3, title: "Parasite", year: 2019, watched: true, rating: 0 },
 ];
 
 const comparers = {
-  title: (a, b) => a.title.localeCompare(b.title),
-  "rating-high": (a, b) => b.rating - a.rating,
-  "rating-low": (a, b) => a.rating - b.rating,
+  title: (a: Movie, b: Movie) => a.title.localeCompare(b.title),
+  "rating-high": (a: Movie, b: Movie) => b.rating - a.rating,
+  "rating-low": (a: Movie, b: Movie) => a.rating - b.rating,
 };
 
 function App() {
-  const [movies, setMovies] = useState(initialMovies);
-  const [filter, setFilter] = useState("all");
-  const [sortBy, setSortBy] = useState("added");
+  const [movies, setMovies] = useState<Movie[]>(initialMovies);
+  const [filter, setFilter] = useState<WatchlistFilter>("all");
+  const [sortBy, setSortBy] = useState<SortOption>("added");
   const [message, setMessage] = useState("");
 
   const visibleMovies = movies.filter((movie) => {
@@ -32,7 +33,7 @@ function App() {
     visibleMovies.sort(comparers[sortBy]);
   }
 
-  const handleToggleWatched = (id) => {
+  const handleToggleWatched = (id: number) => {
     setMovies((list) =>
       list.map((movie) =>
         movie.id === id ? { ...movie, watched: !movie.watched } : movie,
@@ -40,27 +41,27 @@ function App() {
     );
   };
 
-  const handleRenameMovie = (id, title) => {
+  const handleRenameMovie = (id: number, title: string) => {
     setMovies((list) =>
       list.map((movie) => (movie.id === id ? { ...movie, title } : movie)),
     );
   };
 
-  const handleRateMovie = (id, rating) => {
+  const handleRateMovie = (id: number, rating: number) => {
     setMovies((list) =>
       list.map((movie) => (movie.id === id ? { ...movie, rating } : movie)),
     );
   };
 
-  const handleMarkAll = (watched) => {
+  const handleMarkAll = (watched: boolean) => {
     setMovies((list) => list.map((movie) => ({ ...movie, watched })));
   };
 
-  const handleRemoveMovie = (id) => {
+  const handleRemoveMovie = (id: number) => {
     setMovies((list) => list.filter((movie) => movie.id !== id));
   };
 
-  const handleAddMovie = (formData) => {
+  const handleAddMovie = (formData: NewMovie) => {
     const newMovie = { ...formData, id: Date.now(), rating: 0 };
     const nextCount = movies.length + 1;
     setMovies((list) => [...list, newMovie]);
