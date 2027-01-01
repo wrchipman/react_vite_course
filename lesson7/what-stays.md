@@ -1,0 +1,2 @@
+- After render 2 the name is still there: the div and input have the same types in the same places, so only the class changes.
+- After render 3 the name is gone: the div became a section, so React rebuilt it and everything inside.

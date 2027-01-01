@@ -1,0 +1,5 @@
+- DOM: the browser's tree of objects for the page; changing it changes the screen.
+- Declarative: saying what the screen should show and letting something else do the steps.
+- React element: a plain object describing one piece of the screen.
+- Root: React's handle on one spot in the page, made with createRoot.
+- Reconciliation: React comparing the new description with the last one to find what changed.
