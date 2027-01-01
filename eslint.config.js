@@ -31,10 +31,4 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
-  {
-    files: ["sandbox/**/*.js"],
-    languageOptions: {
-      globals: globals.node,
-    },
-  },
 ]);
