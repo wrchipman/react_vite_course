@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { Route, Routes } from "react-router";
 import MovieHeader from "./components/MovieHeader";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
 import MovieControls from "./components/MovieControls";
+import Layout from "./components/Layout";
+import AboutPage from "./pages/AboutPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { fetchMovie } from "./omdb";
 import type {
   LoadStatus,
@@ -107,8 +111,8 @@ function App() {
     }, 1500);
   };
 
-  return (
-    <div className="app">
+  const homePage = (
+    <>
       <MovieHeader title="My Watchlist" count={movies.length} ref={topRef} />
       <AddMovieForm onAddMovie={handleAddMovie} />
       {message && <p>{message}</p>}
@@ -136,6 +140,18 @@ function App() {
       >
         Back to top
       </button>
+    </>
+  );
+
+  return (
+    <div className="app">
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={homePage} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
     </div>
   );
 }
